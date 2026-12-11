@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   ShieldCheck, Sparkles, Smartphone, Zap, CheckCircle2, 
-  Wrench, EyeOff, Radio, Lock, Terminal, Download, X
+  Wrench, EyeOff, Radio, Lock, Terminal
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -18,7 +18,6 @@ export default function App() {
   const [shizukuMode, setShizukuMode] = useState<boolean>(true);
   const [notificationListener, setNotificationListener] = useState<boolean>(true);
   const [antiDetectionMask, setAntiDetectionMask] = useState<boolean>(true);
-  const [showInstallGuide, setShowInstallGuide] = useState<boolean>(false);
 
   // AI Assistant State
   const [aiPrompt, setAiPrompt] = useState<string>('');
@@ -69,7 +68,7 @@ export default function App() {
             <span className="text-base font-bold tracking-tight text-white block">
               السحب التلقائي (بدون روت تماماً)
             </span>
-            <span className="text-cyan-400 font-mono text-[10px] block">Non-Root Automation & PWA Ready</span>
+            <span className="text-cyan-400 font-mono text-[10px] block">Non-Root Automation & Anti-Detection</span>
           </div>
         </div>
 
@@ -89,13 +88,10 @@ export default function App() {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button 
-            onClick={() => setShowInstallGuide(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shadow-lg shadow-cyan-500/20"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>تثبيت التطبيق على الجوال</span>
-          </button>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium">
+            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
+            <span>بدون روت (آمن 100%)</span>
+          </div>
         </div>
       </header>
 
@@ -103,7 +99,7 @@ export default function App() {
       <div className="flex md:hidden overflow-x-auto gap-2 px-4 py-3 bg-slate-900 border-b border-slate-800 text-xs font-medium">
         <button onClick={() => setActiveTab('methods')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${activeTab === 'methods' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bg-slate-800 text-slate-300'}`}>طرق التشغيل</button>
         <button onClick={() => setActiveTab('settings')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${activeTab === 'settings' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bg-slate-800 text-slate-300'}`}>الإعدادات</button>
-        <button onClick={() => setShowInstallGuide(true)} className={`px-3 py-1.5 rounded-lg whitespace-nowrap bg-cyan-500 text-slate-950 font-semibold`}>تثبيت التطبيق</button>
+        <button onClick={() => setActiveTab('ai')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${activeTab === 'ai' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bg-slate-800 text-slate-300'}`}>المساعد</button>
       </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
@@ -265,51 +261,6 @@ export default function App() {
         )}
 
       </main>
-
-      {/* نافذة إرشاد التثبيت على الجوال */}
-      {showInstallGuide && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-6 text-right">
-            <div className="flex items-center justify-between">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl">
-                📱
-              </div>
-              <button onClick={() => setShowInstallGuide(false)} className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-lg font-bold text-white">تثبيت التطبيق على جوالك (PWA)</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                يمكنك تثبيت هذه الأداة كـ تطبيق مستقل على شاشة هاتفك الرئيسية بنقرة واحدة ودون الحاجة لتنزيل ملفات خارجية معقدة:
-              </p>
-            </div>
-
-            <div className="space-y-3 text-xs text-slate-300 bg-slate-950 p-4 rounded-2xl border border-slate-800">
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
-                <span>افتح هذا الرابط من متصفح <strong>Google Chrome</strong> على جوالك الأندرويد.</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
-                <span>اضغط على قائمة المتصفح الثلاث نقاط (أعلى اليمين).</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
-                <span>اختر <strong>"إضافة إلى الشاشة الرئيسية" (Add to Home screen)</strong> أو <strong>"تثبيت التطبيق"</strong>.</span>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setShowInstallGuide(false)}
-              className="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shadow-lg shadow-cyan-500/20"
-            >
-              حسناً، فهمت
-            </button>
-          </motion.div>
-        </div>
-      )}
     </div>
   );
 }
